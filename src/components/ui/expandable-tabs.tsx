@@ -8,7 +8,7 @@ import { LucideIcon } from "lucide-react";
 
 interface Tab {
     title: string;
-    icon: LucideIcon;
+    icon: React.ElementType;
     type?: never;
     href?: string;
 }
@@ -112,7 +112,7 @@ export function ExpandableTabs({
                                 : "text-muted-foreground hover:bg-muted hover:text-foreground"
                         )}
                     >
-                        <Icon size={20} />
+                        <Icon size={24} isActive={selected === index} />
                         <AnimatePresence initial={false}>
                             {selected === index && (
                                 <motion.span

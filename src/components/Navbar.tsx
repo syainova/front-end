@@ -5,7 +5,7 @@ import { useLocation, useNavigate, Link } from "react-router-dom";
 import { ExpandableTabs } from "@/components/ui/expandable-tabs";
 import { cn } from "@/lib/utils";
 
-const DASHBOARD_URL = "https://dashboard.syainova.com";
+const DASHBOARD_URL = "https://app.syainova.com";
 
 const Navbar = () => {
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -14,13 +14,31 @@ const Navbar = () => {
   const navigate = useNavigate();
   const [activeTab, setActiveTab] = useState<number | null>(0);
 
+  const NavIcon = ({ src, alt, size = 20, isActive }: { src: string; alt: string; size?: number; isActive?: boolean }) => (
+    <img
+      src={src}
+      alt={alt}
+      width={size}
+      height={size}
+      loading="eager"
+      style={{
+        width: size,
+        height: size,
+        objectFit: 'contain',
+        filter: isActive ? 'none' : 'brightness(0) invert(1)',
+        opacity: isActive ? 1 : 0.8,
+        transition: 'all 0.3s ease'
+      }}
+    />
+  );
+
   const navItems = [
-    { title: "Home", href: "/#home", icon: Home },
-    { title: "Features", href: "/#features", icon: Zap },
-    { title: "Engine", href: "/#innovation-engine", icon: Cpu },
-    { title: "Pricing", href: "/#pricing", icon: Tag },
-    { title: "About", href: "/#about", icon: Info },
-    { title: "Contact", href: "/#contact", icon: Mail },
+    { title: "Home", href: "/#home", icon: (p: any) => <NavIcon src="/home.ico" alt="Home" {...p} /> },
+    { title: "Features", href: "/#features", icon: (p: any) => <NavIcon src="/features.ico" alt="Features" {...p} /> },
+    { title: "Engine", href: "/#innovation-engine", icon: (p: any) => <NavIcon src="/engine.ico" alt="Engine" {...p} /> },
+    { title: "Pricing", href: "/#pricing", icon: (p: any) => <NavIcon src="/pricing.ico" alt="Pricing" {...p} /> },
+    { title: "About", href: "/#about", icon: (p: any) => <NavIcon src="/about.ico" alt="About" {...p} /> },
+    { title: "Contact", href: "/#contact", icon: (p: any) => <NavIcon src="/contact.ico" alt="Contact" {...p} /> },
   ];
 
   useEffect(() => {
@@ -51,7 +69,13 @@ const Navbar = () => {
         if (entry.isIntersecting) {
           const id = entry.target.id;
           const index = navItems.findIndex(item => item.href.endsWith(`#${id}`));
-          if (index !== -1) setActiveTab(index);
+          if (index !== -1) {
+            setActiveTab(index);
+            // Sync URL hash without triggering scroll
+            if (window.location.hash !== `#${id}`) {
+              window.history.replaceState(null, "", `#${id}`);
+            }
+          }
         }
       });
     };
@@ -91,16 +115,13 @@ const Navbar = () => {
       "fixed top-0 left-0 right-0 z-50 transition-all duration-300",
       scrolled ? "py-2 glass-dark shadow-xl" : "py-4 bg-transparent"
     )}>
-      <div className="container mx-auto flex items-center justify-between px-4 h-16">
+      <div className="container mx-auto flex items-center justify-between px-4">
         <Link
           to="/"
-          className="font-heading text-2xl font-bold text-secondary-foreground tracking-tight drop-shadow-sm flex items-center gap-2"
+          className="font-heading text-2xl font-bold text-secondary-foreground tracking-tight drop-shadow-sm flex items-center"
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
         >
-          <div className="w-8 h-8 bg-primary rounded-lg flex items-center justify-center border-2 border-foreground/20 shadow-sm">
-            <Rocket size={18} className="text-white" />
-          </div>
-          Syainova
+          <img src="/logo.png" alt="Syainova Logo" className="h-20 w-auto object-contain drop-shadow-sm -translate-y-2" />
         </Link>
 
         {/* Desktop Navigation */}
@@ -140,14 +161,16 @@ const Navbar = () => {
               <button
                 key={item.title}
                 onClick={() => handleNavClick(idx)}
+                aria-label={`Navigate to ${item.title} section`}
+                title={`Go to ${item.title}`}
                 className={cn(
-                  "flex items-center gap-4 w-full text-left px-5 py-4 text-base font-bold rounded-2xl transition-all",
+                  "flex items-center gap-4 w-full text-left px-5 py-5 text-base font-bold rounded-2xl transition-all",
                   activeTab === idx
                     ? "bg-primary text-white shadow-[4px_4px_0px_0px_rgba(0,0,0,0.2)] border-2 border-foreground/20"
                     : "text-secondary-foreground/70 hover:bg-card/40 hover:text-primary-bright active:scale-95"
                 )}
               >
-                <item.icon size={22} />
+                <item.icon size={26} isActive={activeTab === idx} />
                 {item.title}
               </button>
             ))}

@@ -2,60 +2,67 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import FadeInSection from "@/components/FadeInSection";
 import NodeGraphAnimation from "@/components/NodeGraphAnimation";
+import { Link } from "react-router-dom";
 import {
   Brain, FileText, BarChart3, TrendingUp, Lightbulb, ArrowRight, ArrowDown,
   Cpu, Zap, Shield, Globe, Layers, Target, Rocket, Check, Users, Clock,
   Database, LineChart, Workflow, Sparkles, BookOpen, Gauge,
 } from "lucide-react";
 
-const DASHBOARD_URL = "https://dashboard.syainova.com";
+const DASHBOARD_URL = "https://app.syainova.com";
 
 const capabilities = [
   {
-    icon: Brain,
+    iconSrc: "/core features.png",
     title: "AI Startup Idea Generator",
     desc: "Transform raw concepts into validated startup ideas. Our AI cross-references market data, technology trends, and competitive landscapes to generate unique, viable business concepts.",
     details: ["Market-validated idea scoring", "Competitive gap analysis", "Technology feasibility assessment", "Target audience identification"],
+    tech: "Powered by NVIDIA NeMo Framework",
   },
   {
-    icon: FileText,
+    iconSrc: "/core features (1).png",
     title: "Product Framework Builder",
     desc: "Automatically generate structured product development frameworks with feature prioritization, user stories, and technical architecture recommendations.",
     details: ["Feature prioritization matrix", "User story generation", "Technical stack recommendations", "MVP scope definition"],
+    tech: "Powered by NVIDIA NeMo Framework",
   },
   {
-    icon: BarChart3,
+    iconSrc: "/core features (2).png",
     title: "Business Model Structuring",
     desc: "Create comprehensive business model canvases with revenue projections, cost structures, and go-to-market strategies powered by real market data.",
     details: ["Revenue model analysis", "Cost structure optimization", "Go-to-market strategy", "Unit economics calculator"],
+    tech: "Powered by NVIDIA NeMo Framework",
   },
   {
-    icon: TrendingUp,
+    iconSrc: "/core features (3).png",
     title: "Market Opportunity Discovery",
     desc: "Real-time trend analysis and market signal processing to identify emerging opportunities before they become mainstream.",
     details: ["Trend velocity tracking", "Market size estimation", "Demand signal detection", "Industry convergence mapping"],
+    tech: "Powered by NVIDIA Morpheus",
   },
   {
-    icon: Lightbulb,
+    iconSrc: "/core features (4).png",
     title: "Innovation Dashboard",
     desc: "Your command center for managing the entire innovation pipeline — from ideation to structured blueprint, with real-time progress tracking.",
     details: ["Pipeline visualization", "Progress tracking", "Team collaboration", "Export & sharing tools"],
+    tech: "Powered by NVIDIA Triton Inference Server",
   },
   {
-    icon: Shield,
+    iconSrc: "/core features (5).png",
     title: "Startup Concept Validator",
     desc: "Stress-test your startup concepts against real-world constraints. Get viability scores, risk assessments, and actionable improvement suggestions.",
     details: ["Viability scoring algorithm", "Risk factor identification", "Improvement recommendations", "Competitor benchmarking"],
+    tech: "Powered by NVIDIA RAPIDS",
   },
 ];
 
 const pipelineSteps = [
-  { icon: Sparkles, label: "Idea Input", desc: "Enter your raw concept, industry problem, or technology trend. The system accepts natural language descriptions of any complexity." },
-  { icon: Globe, label: "AI Trend Analysis", desc: "Our engine cross-references your input against 50,000+ data points including emerging technologies, market reports, and patent databases." },
-  { icon: LineChart, label: "Market Signal Processing", desc: "Advanced NLP identifies demand signals, competitive gaps, and market timing indicators from real-time data streams." },
-  { icon: Workflow, label: "Product Idea Generation", desc: "Generates 5-10 structured product concepts with feature sets, differentiation strategies, and technical feasibility scores." },
-  { icon: Database, label: "Business Model Structuring", desc: "Creates complete business model canvases with revenue projections, customer segments, and channel strategies." },
-  { icon: Rocket, label: "Startup Blueprint Output", desc: "Delivers a comprehensive startup blueprint including product roadmap, go-to-market plan, financial projections, and pitch deck outline." },
+  { label: "Idea Input", desc: "Enter your raw concept, industry problem, or technology trend. The system accepts natural language descriptions of any complexity.", tech: "" },
+  { label: "AI Trend Analysis", desc: "Our engine cross-references your input against 50,000+ data points including emerging technologies, market reports, and patent databases.", tech: "Powered by NVIDIA Morpheus" },
+  { label: "Market Signal Processing", desc: "Advanced NLP identifies demand signals, competitive gaps, and market timing indicators from real-time data streams.", tech: "Powered by NVIDIA Morpheus" },
+  { label: "Product Idea Generation", desc: "Generates 5-10 structured product concepts with feature sets, differentiation strategies, and technical feasibility scores.", tech: "Powered by NVIDIA NeMo Framework" },
+  { label: "Business Model Structuring", desc: "Creates complete business model canvases with revenue projections, customer segments, and channel strategies.", tech: "Powered by NVIDIA NeMo Framework" },
+  { label: "Startup Blueprint Output", desc: "Delivers a comprehensive startup blueprint including product roadmap, go-to-market plan, financial projections, and pitch deck outline.", tech: "Powered by NVIDIA NeMo Framework" },
 ];
 
 const useCases = [
@@ -95,10 +102,12 @@ const techFeatures = [
   { icon: Shield, title: "Enterprise-Grade Security", desc: "End-to-end encryption and SOC 2 compliant infrastructure." },
   { icon: Gauge, title: "99.9% Uptime SLA", desc: "Highly available infrastructure with global CDN distribution." },
   { icon: Layers, title: "API-First Architecture", desc: "RESTful APIs for seamless integration with your existing tools." },
+  { icon: Database, title: "NVIDIA Triton Inference Server", desc: "Unified deployment server for all AI models and pipelines." },
+  { icon: Rocket, title: "NVIDIA TensorRT Optimization", desc: "Low-latency, high-throughput AI inference for rapid blueprint generation." },
 ];
 
 const faqs = [
-  { q: "How does the AI generate startup ideas?", a: "Our AI engine combines natural language processing with a proprietary database of market trends, technology patents, and competitive intelligence. It identifies gaps and opportunities by cross-referencing your input against 50,000+ data points to generate unique, market-validated concepts." },
+  { q: "How does the AI generate startup ideas?", a: "Our AI engine combines natural language processing with a proprietary database of market trends, technology patents, and competitive intelligence. It identifies gaps and opportunities by cross-references your input against 50,000+ data points to generate unique, market-validated concepts." },
   { q: "What's included in a startup blueprint?", a: "Each blueprint includes: a detailed product concept with feature prioritization, business model canvas with revenue projections, competitive analysis, target customer profiles, go-to-market strategy, MVP scope definition, technical architecture recommendations, and a 12-month development roadmap." },
   { q: "Can I use Syainova for an existing product?", a: "Absolutely. Product teams use Syainova to explore new feature concepts, identify market expansion opportunities, and validate product pivots. The platform works with both greenfield ideas and existing product contexts." },
   { q: "How accurate are the market analyses?", a: "Our market analyses are powered by real-time data from multiple sources including industry reports, patent databases, social signals, and economic indicators. While no analysis can predict the future with certainty, our accuracy benchmarks consistently outperform traditional market research timelines by 10x." },
@@ -124,7 +133,7 @@ const ProductPage = () => {
               <h1 className="text-4xl md:text-6xl lg:text-7xl font-black leading-tight mb-8 text-secondary-foreground
                 bg-secondary/40 backdrop-blur-sm px-8 py-6 rounded-2xl border-4 border-primary/30
                 shadow-[12px_12px_0px_0px_rgba(0,0,0,0.3)] inline-block">
-                The Syainova <span className="text-primary-bright glow-text">Innovation</span> Platform
+                Syainova <span className="text-primary-bright glow-text">AI</span>
               </h1>
 
               <p className="text-lg md:text-xl text-secondary-foreground/75 max-w-2xl mx-auto mb-12 font-medium leading-relaxed">
@@ -249,11 +258,16 @@ const ProductPage = () => {
             {capabilities.map((c, i) => (
               <FadeInSection key={i} delay={i * 100}>
                 <div className="bg-card border-4 border-foreground rounded-2xl p-8 shadow-[8px_8px_0px_0px_rgba(0,0,0,0.1)] hover:shadow-[12px_12px_0px_0px_rgba(0,0,0,0.15)] transition-all h-full flex flex-col">
-                  <div className="w-16 h-16 rounded-xl bg-secondary border-3 border-foreground flex items-center justify-center mb-6 shadow-[4px_4px_0px_0px_rgba(0,0,0,0.15)]">
-                    <c.icon size={28} className="text-secondary-foreground" />
+                  <div className="w-16 h-16 rounded-xl bg-primary/10 border-3 border-foreground flex items-center justify-center mb-6 shadow-[4px_4px_0px_0px_rgba(36,12,53,0.2)]">
+                    <img
+                      src={c.iconSrc}
+                      alt={c.title}
+                      className="w-10 h-10 object-contain brightness-0"
+                    />
                   </div>
                   <h3 className="font-black text-2xl mb-4 text-foreground uppercase tracking-tight">{c.title}</h3>
-                  <p className="text-muted-foreground font-medium leading-relaxed mb-6 flex-1">{c.desc}</p>
+                  <p className="text-muted-foreground font-medium leading-relaxed mb-4 flex-1">{c.desc}</p>
+                  <p className="text-xs text-primary font-bold mb-6">{c.tech}</p>
                   <ul className="space-y-3 border-t-2 border-foreground/10 pt-6 mt-auto">
                     {c.details.map((d, j) => (
                       <li key={j} className="flex items-center gap-3 text-sm font-bold text-muted-foreground">
@@ -299,15 +313,16 @@ const ProductPage = () => {
                 <FadeInSection delay={i * 100}>
                   <div className="bg-card border-4 border-foreground rounded-2xl p-8 relative z-10 shadow-[8px_8px_0px_0px_rgba(0,0,0,0.1)] hover:shadow-[12px_12px_0px_0px_rgba(0,0,0,0.15)] transition-all">
                     <div className="flex items-start gap-8">
-                      <div className="w-20 h-20 rounded-2xl bg-primary border-3 border-foreground flex items-center justify-center flex-shrink-0 shadow-[4px_4px_0px_0px_rgba(0,0,0,0.2)]">
-                        <step.icon size={32} className="text-white" />
+                      <div className="w-16 h-16 md:w-20 md:h-20 rounded-2xl bg-primary border-3 border-foreground flex items-center justify-center flex-shrink-0 shadow-[4px_4px_0px_0px_rgba(0,0,0,0.2)] text-white font-black text-2xl md:text-4xl">
+                        {i + 1}
                       </div>
                       <div className="flex-1">
                         <div className="inline-block px-3 py-1 bg-secondary-foreground rounded-lg border-2 border-foreground mb-4">
                           <div className="text-xs font-black tracking-widest uppercase text-white">Stage {i + 1}</div>
                         </div>
                         <h3 className="font-black text-2xl mb-3 text-foreground uppercase tracking-tight">{step.label}</h3>
-                        <p className="text-muted-foreground font-medium text-lg leading-relaxed">{step.desc}</p>
+                        <p className="text-muted-foreground font-medium text-lg leading-relaxed mb-4">{step.desc}</p>
+                        {step.tech && <p className="text-xs text-primary font-bold">{step.tech}</p>}
                       </div>
                     </div>
                   </div>
@@ -461,15 +476,10 @@ const ProductPage = () => {
                 Join thousands of innovators using AI to transform ideas into actionable startup plans.
               </p>
 
-              <div className="flex flex-wrap justify-center gap-6">
-                <Button variant="hero" size="xl" className="py-7 px-10 text-lg font-black uppercase tracking-widest shadow-[8px_8px_0px_0px_rgba(0,0,0,0.3)] border-2 border-foreground/20 hover:translate-x-1 hover:translate-y-1 transition-all" asChild>
+              <div className="flex flex-wrap justify-center">
+                <Button variant="hero" size="xl" className="w-full md:w-auto py-7 px-10 text-lg font-black uppercase tracking-widest shadow-[8px_8px_0px_0px_rgba(0,0,0,0.3)] border-2 border-foreground/20 hover:translate-x-1 hover:translate-y-1 transition-all" asChild>
                   <a href={DASHBOARD_URL} target="_blank" rel="noopener noreferrer">
-                    Open Dashboard <ArrowRight size={24} className="ml-2" />
-                  </a>
-                </Button>
-                <Button variant="hero-outline" size="xl" className="py-7 px-10 text-lg font-black uppercase tracking-widest bg-secondary/20 backdrop-blur-sm border-2 border-primary/30 shadow-[4px_4px_0px_0px_rgba(0,0,0,0.2)] hover:shadow-[6px_6px_0px_0px_rgba(0,0,0,0.3)] transition-all" asChild>
-                  <a href={DASHBOARD_URL} target="_blank" rel="noopener noreferrer">
-                    Start Free Trial
+                    Start Building Now <ArrowRight size={24} className="ml-2" />
                   </a>
                 </Button>
               </div>

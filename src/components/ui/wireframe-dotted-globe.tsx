@@ -1,7 +1,7 @@
 "use client"
 
 import { useEffect, useRef, useState } from "react"
-import * as d3 from "d3"
+import { geoOrthographic, geoPath, geoBounds, geoGraticule } from "d3-geo"
 
 interface RotatingEarthProps {
     width?: number
@@ -34,13 +34,12 @@ export default function RotatingEarth({ width = 800, height = 600, className = "
         context.scale(dpr, dpr)
 
         // Create projection and path generator for Canvas
-        const projection = d3
-            .geoOrthographic()
+        const projection = geoOrthographic()
             .scale(radius)
             .translate([containerWidth / 2, containerHeight / 2])
             .clipAngle(90)
 
-        const path = d3.geoPath().projection(projection).context(context)
+        const path = geoPath().projection(projection).context(context)
 
         const pointInPolygon = (point: [number, number], polygon: number[][]): boolean => {
             const [x, y] = point
@@ -98,28 +97,21 @@ export default function RotatingEarth({ width = 800, height = 600, className = "
             return false
         }
 
-        const generateDotsInPolygon = (feature: any, dotSpacing = 16) => {
+        const generateDotsInPolygon = (feature: any, dotSpacing = 30) => {
             const dots: [number, number][] = []
-            const bounds = d3.geoBounds(feature)
+            const bounds = geoBounds(feature)
             const [[minLng, minLat], [maxLng, maxLat]] = bounds
 
-            const stepSize = dotSpacing * 0.08
-            let pointsGenerated = 0
+            const stepSize = dotSpacing * 0.12 // Optimized step size
 
             for (let lng = minLng; lng <= maxLng; lng += stepSize) {
                 for (let lat = minLat; lat <= maxLat; lat += stepSize) {
                     const point: [number, number] = [lng, lat]
                     if (pointInFeature(point, feature)) {
                         dots.push(point)
-                        pointsGenerated++
                     }
                 }
             }
-
-            console.log(
-                `[v0] Generated ${pointsGenerated} points for land feature:`,
-                feature.properties?.featurecla || "Land",
-            )
             return dots
         }
 
@@ -150,7 +142,7 @@ export default function RotatingEarth({ width = 800, height = 600, className = "
 
             if (landFeatures) {
                 // Draw graticule
-                const graticule = d3.geoGraticule()
+                const graticule = geoGraticule()
                 context.beginPath()
                 path(graticule())
                 context.strokeStyle = "#ffffff"
@@ -221,18 +213,20 @@ export default function RotatingEarth({ width = 800, height = 600, className = "
         // Set up rotation and interaction
         const rotation: [number, number] = [0, 0]
         let autoRotate = true
-        const rotationSpeed = 0.5
+        const rotationSpeed = 0.3 // Slightly slower for smoothness
+        let animationFrameId: number
 
-        const rotate = () => {
+        const rotate = (time: number) => {
             if (autoRotate) {
                 rotation[0] += rotationSpeed
                 projection.rotate(rotation)
                 render()
             }
+            animationFrameId = requestAnimationFrame(rotate)
         }
 
-        // Auto-rotation timer
-        const rotationTimer = d3.timer(rotate)
+        // Use requestAnimationFrame for smoother performance and less main-thread block
+        animationFrameId = requestAnimationFrame(rotate)
 
         const handleMouseDown = (event: MouseEvent) => {
             autoRotate = false
@@ -282,7 +276,7 @@ export default function RotatingEarth({ width = 800, height = 600, className = "
 
         // Cleanup
         return () => {
-            rotationTimer.stop()
+            cancelAnimationFrame(animationFrameId)
             canvas.removeEventListener("mousedown", handleMouseDown)
             canvas.removeEventListener("wheel", handleWheel)
         }

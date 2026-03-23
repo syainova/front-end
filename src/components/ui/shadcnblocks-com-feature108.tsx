@@ -32,21 +32,22 @@ interface Feature108Props {
 const BackgroundEffects = () => (
     <>
         <div className="absolute inset-0 pointer-events-none">
-            {[...Array(20)].map((_, i) => (
+            {[...Array(8)].map((_, i) => ( // Reduced for performance
                 <motion.div
                     key={i}
                     className="absolute w-2 h-2 bg-foreground/5 rounded-full"
                     style={{
-                        left: `${Math.random() * 100}%`,
-                        top: `${Math.random() * 100}%`,
+                        left: `${(i * 12.5) + (Math.random() * 5)}%`, // Deterministic spacing
+                        top: `${(i * 12.5) + (Math.random() * 5)}%`,
                     }}
                     animate={{
-                        y: [0, -20, 0],
-                        opacity: [0.2, 0.4, 0.2],
+                        y: [0, -10, 0],
+                        opacity: [0.1, 0.3, 0.1],
                     }}
                     transition={{
-                        duration: 4 + Math.random() * 2,
+                        duration: 6,
                         repeat: Infinity,
+                        delay: i * 0.5
                     }}
                 />
             ))}
@@ -148,6 +149,9 @@ const Feature108 = ({
                                         src={tab.content.imageSrc}
                                         alt={tab.content.imageAlt}
                                         className="relative rounded-2xl w-full border-4 border-foreground shadow-[8px_8px_0px_0px_rgba(0,0,0,0.1)] grayscale hover:grayscale-0 transition-all duration-500"
+                                        width={800}
+                                        height={500}
+                                        loading="lazy"
                                     />
                                 </motion.div>
                             </TabsContent>

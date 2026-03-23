@@ -13,6 +13,9 @@ export interface PricingPlan {
     rotation?: number;
     description?: string;
     priceLabel?: string;
+    buttonLink?: string;
+    buttonText?: string;
+    ariaLabel?: string;
 }
 
 interface PricingProps {
@@ -261,13 +264,17 @@ const PricingCard = ({
             </div>
 
             {/* CTA Button */}
-            <motion.button
+            <motion.a
+                href={plan.buttonLink || "/#"}
+                target={plan.buttonLink?.startsWith('http') ? '_blank' : undefined}
+                rel={plan.buttonLink?.startsWith('http') ? 'noopener noreferrer' : undefined}
+                aria-label={plan.ariaLabel || plan.buttonText || (isCustom ? "Contact US" : "Get Started")}
                 className={cn(
-                    `w-full py-4 rounded-xl text-white font-black text-base
+                    `block w-full py-4 rounded-xl text-white font-black text-base text-center
                     border-3 border-foreground shadow-[6px_6px_0px_0px_rgba(0,0,0,0.1)]
                     hover:shadow-[8px_8px_0px_0px_rgba(0,0,0,0.15)]
                     active:shadow-[2px_2px_0px_0px_rgba(0,0,0,0.05)]
-                    transition-all duration-200 uppercase tracking-wider`
+                    transition-all duration-200 uppercase tracking-wider cursor-pointer`
                     , plan.accent)}
                 whileHover={{
                     scale: 1.02,
@@ -276,8 +283,8 @@ const PricingCard = ({
                     scale: 0.95,
                 }}
             >
-                {isCustom ? "Contact US" : "Get Started"}
-            </motion.button>
+                {plan.buttonText || (isCustom ? "Contact US" : "Get Started")}
+            </motion.a>
         </motion.div>
     );
 };
